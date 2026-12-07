@@ -144,11 +144,15 @@ export const useRefreshProfileMutation = () => {
 
 export const usePutFormMutation = (file: File | null) => {
   const { submitFinalFormMutate } = useSubmitFinalFormMutation();
+  const { toast } = useToast();
 
   const { mutate: formMutate, ...restMutation } = useMutation({
     mutationFn: (url: string) => putUploadForm(file, url),
     onSuccess: () => {
       submitFinalFormMutate();
+    },
+    onError: () => {
+      toast('원서 파일 업로드에 실패했습니다. 다시 시도해 주세요.', 'ERROR');
     },
   });
 
@@ -156,6 +160,7 @@ export const usePutFormMutation = (file: File | null) => {
 };
 
 export const useUploadFormMutation = (fileData: FileDocument, file: File | null) => {
+  const { handleError } = useApiError();
   const { formMutate } = usePutFormMutation(file);
 
   const { mutate: uploadFormMutate, ...restMutation } = useMutation({
@@ -164,6 +169,7 @@ export const useUploadFormMutation = (fileData: FileDocument, file: File | null)
       const { uploadUrl } = res.data;
       formMutate(uploadUrl);
     },
+    onError: handleError,
   });
 
   return { uploadFormMutate, ...restMutation };
