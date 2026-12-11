@@ -14,6 +14,8 @@ const PassBox = () => {
           합격을 축하합니다!
           <br />
           오전 및 오후 소집 안내는 해당중학교로 공문 발송하였습니다.
+          <br />
+          여러분을 응원합니다.
         </Text>
         <AdmissionsGuidelineDownloadLink onClick={handleDownloadAdmissionsGuideline}>
           입학 요강 다운로드
