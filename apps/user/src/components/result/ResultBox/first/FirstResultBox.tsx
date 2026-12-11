@@ -15,11 +15,7 @@ const FirstResultBox = () => {
         isPassed={firstResultData?.passed}
         changedToRegular={firstResultData?.changedToRegular}
       />
-      {firstResultData?.passed ? (
-        <PassBox interviewNumber={firstResultData?.interviewNumber} />
-      ) : (
-        <FailBox />
-      )}
+      {firstResultData?.passed ? <PassBox /> : <FailBox />}
     </StyledFirstResultBox>
   );
 };
