@@ -4,32 +4,16 @@ import { flex } from '@maru/utils';
 import styled from '@emotion/styled';
 import { useCTAButton } from '../FirstResultContent.hook';
 
-interface PassBoxProps {
-  interviewNumber: string | null | undefined;
-}
-
-const PassBox = ({ interviewNumber }: PassBoxProps) => {
+const PassBox = () => {
   const { handleMoveMainPage, handleDownloadAdmissionsGuideline } = useCTAButton();
-
-  const session = interviewNumber?.includes('오후')
-    ? '오후'
-    : interviewNumber?.includes('오전')
-      ? '오전'
-      : null;
 
   return (
     <StyledPassBox>
       <Column gap={24} alignItems="center">
         <Text fontType="p1" color={color.gray900} textAlign="center">
-          {session && (
-            <>
-              수험생은 {session} 소집자입니다.
-              <br />
-            </>
-          )}
-          (오전 소집자는 본관 08:00 / 오후 소집자는 체육관 12:20)
+          합격을 축하합니다!
           <br />
-          여러분을 응원합니다.
+          오전 및 오후 소집 안내는 해당중학교로 공문 발송하였습니다.
         </Text>
         <AdmissionsGuidelineDownloadLink onClick={handleDownloadAdmissionsGuideline}>
           입학 요강 다운로드
